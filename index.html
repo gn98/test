@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI@NE1-PS Community</title>
+  <style>
+  #ai-community-page * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  #ai-community-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff;
+    padding: 40px 20px;
+
+  }
+
+  #ai-community-page .ai-container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ================= HEADER SECTION ================= */
+  #ai-community-page .ai-header {
+    background: linear-gradient(135deg, #001F3F 0%, #003D6E 40%, #0066A1 100%);
+    color: white;
+    padding: 45px 50px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 31, 63, 0.4);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 50px;
+  }
+
+  #ai-community-page .ai-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 160, 198, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: ai-pulse 10s ease-in-out infinite;
+  }
+
+  #ai-community-page .ai-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(165, 230, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: ai-pulse-reverse 12s ease-in-out infinite;
+  }
+
+  @keyframes ai-pulse {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+    50% { transform: translate(-20px, 20px) scale(1.1); opacity: 0.3; }
+  }
+
+  @keyframes ai-pulse-reverse {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+    50% { transform: translate(20px, -20px) scale(1.15); opacity: 0.2; }
+  }
+
+  #ai-community-page .ai-header-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #ai-community-page .ai-logo-section {
+    margin-bottom: 20px;
+  }
+
+  #ai-community-page .ai-logo-text {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #A5E6FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  #ai-community-page .ai-header-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    margin-top: 22px;
+    color: #E8F4F9;
+    line-height: 1.3;
+    text-align: center;
+    width: 100%;
+  }
+
+  #ai-community-page .ai-header-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #B8DCF0;
+    max-width: 800px;
+    margin: 0 auto 18px;
+    text-align: center;
+    width: 100%;
+    display: block;
+    margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
+  }
+
+  #ai-community-page .ai-header-tagline {
+    font-size: 13px;
+    color: #A5E6FF;
+    font-style: italic;
+    font-weight: 500;
+    padding-top: 15px;
+    border-top: 1px solid rgba(165, 230, 255, 0.2);
+    display: block;
+    max-width: 600px;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  /* ================= CARDS SECTION ================= */
+  #ai-community-page .ai-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+  }
+
+  #ai-community-page .ai-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 45px 35px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+  }
+
+  #ai-community-page .ai-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #003D6E, #0066A1, #00A0C6);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+
+  #ai-community-page .ai-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(0, 61, 110, 0.25);
+    border-color: #E8F4F9;
+  }
+
+  #ai-community-page .ai-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  #ai-community-page .ai-card-icon-wrapper {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 30px;
+    background: linear-gradient(135deg, #E8F4F9 0%, #D4F1FF 100%);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 161, 0.1);
+  }
+
+  #ai-community-page .ai-card:hover .ai-card-icon-wrapper {
+    transform: scale(1.1) rotate(-5deg);
+    background: linear-gradient(135deg, #A5E6FF 0%, #7DD3FC 100%);
+    box-shadow: 0 8px 25px rgba(0, 102, 161, 0.2);
+  }
+
+  #ai-community-page .ai-card-icon-wrapper svg {
+    width: 60px;
+    height: 60px;
+    transition: all 0.3s ease;
+  }
+
+  #ai-community-page .ai-card:hover .ai-card-icon-wrapper svg {
+    transform: scale(1.05);
+  }
+
+  #ai-community-page .ai-card-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #001F3F;
+    margin-bottom: 18px;
+    letter-spacing: 0.3px;
+  }
+
+  #ai-community-page .ai-card-desc {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 28px;
+    min-height: 85px;
+  }
+
+  #ai-community-page .ai-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #003D6E;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px 28px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #E8F4F9 0%, #D4F1FF 100%);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 61, 110, 0.1);
+  }
+
+  #ai-community-page .ai-card a:hover {
+    background: linear-gradient(135deg, #003D6E 0%, #0066A1 100%);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 4px 20px rgba(0, 61, 110, 0.3);
+  }
+
+  #ai-community-page .ai-arrow-icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  #ai-community-page .ai-card a:hover .ai-arrow-icon {
+    transform: translateX(5px);
+  }
+
+  @media (max-width: 1200px) {
+    #ai-community-page .ai-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    #ai-community-page .ai-header {
+      padding: 40px 30px;
+    }
+
+    #ai-community-page .ai-logo-text {
+      font-size: 32px;
+      letter-spacing: 1.5px;
+    }
+
+    #ai-community-page .ai-header-title {
+      font-size: 22px;
+    }
+
+    #ai-community-page .ai-header-desc {
+      font-size: 15px;
+    }
+
+    #ai-community-page .ai-cards-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #ai-community-page .ai-logo-text {
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="ai-community-page" dir="ltr">
+<div class="ai-container">
+<div class="ai-header">
+<div class="ai-header-content">
+<div class="ai-logo-section">
+<div class="ai-logo-text">AI@NE1-PS</div>
+</div>
+<h2 class="ai-header-title">Welcome to the AI Community</h2>
+<p class="ai-header-desc">This is the central communication hub and platform to exchange engineering practices related to AI at <strong>MS/NE1-PS</strong>.</p>
+<div class="ai-header-tagline">Empowering engineers to build intelligent, efficient, and future-ready solutions</div>
+</div>
+</div>
+<div class="ai-cards-grid">
+<div class="ai-card">
+<div class="ai-card-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#003D6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M2 17L12 22L22 17" stroke="#003D6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M2 12L12 17L22 12" stroke="#003D6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <circle cx="12" cy="7" r="2" fill="#0066A1" opacity="0.3"></circle> <circle cx="12" cy="12" r="2" fill="#0066A1" opacity="0.5"></circle> <circle cx="12" cy="17" r="2" fill="#00A0C6"></circle> </svg></div>
+<div class="ai-card-title">Use Cases &amp; Artifacts</div>
+<div class="ai-card-desc">Real examples of AI deployment across Powertrain engineering and reusable AI assets, code modules, and templates for your development projects.</div>
+<a href="https://bosch.internal/ai-usecases-artifacts" target="_blank" rel="noopener"> Explore Resources <svg class="ai-arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </a></div>
+<div class="ai-card">
+<div class="ai-card-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <circle cx="9" cy="7" r="3" stroke="#003D6E" stroke-width="2"></circle> <circle cx="15" cy="7" r="3" stroke="#003D6E" stroke-width="2"></circle> <path d="M3 21C3 17.134 6.134 14 10 14" stroke="#003D6E" stroke-width="2" stroke-linecap="round"></path> <path d="M21 21C21 17.134 17.866 14 14 14" stroke="#003D6E" stroke-width="2" stroke-linecap="round"></path> <circle cx="12" cy="17" r="4" fill="#00A0C6" opacity="0.2" stroke="#00A0C6" stroke-width="2"></circle> <path d="M12 15L12 19M10 17L14 17" stroke="#0066A1" stroke-width="2.5" stroke-linecap="round"></path> </svg></div>
+<div class="ai-card-title">AI Community</div>
+<div class="ai-card-desc">Connect with AI practitioners, share knowledge, collaborate on projects, and stay updated with the latest AI initiatives at MS/NE1-PS.</div>
+<a href="https://bosch.internal/ai-community" target="_blank" rel="noopener"> Join Community <svg class="ai-arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </a></div>
+<div class="ai-card">
+<div class="ai-card-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12 14L21 9L12 4L3 9L12 14Z" stroke="#003D6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M12 14V22" stroke="#003D6E" stroke-width="2" stroke-linecap="round"></path> <path d="M16 11.5V17L12 19L8 17V11.5" stroke="#0066A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <circle cx="12" cy="9" r="2" fill="#00A0C6"></circle> <path d="M4 19.5C4 18.1193 5.11929 17 6.5 17H8" stroke="#0066A1" stroke-width="2" stroke-linecap="round"></path> <path d="M20 19.5C20 18.1193 18.8807 17 17.5 17H16" stroke="#0066A1" stroke-width="2" stroke-linecap="round"></path> </svg></div>
+<div class="ai-card-title">Learning Hub &amp; References</div>
+<div class="ai-card-desc">Access curated AI courses, videos, tutorials to upskill your team along with technical references, guidelines, and best practices.</div>
+<a href="https://bosch.internal/ai-learning-references" target="_blank" rel="noopener"> Start Learning <svg class="ai-arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </a></div>
+</div>
+</div>
+</div>
+</body>
+</html>
